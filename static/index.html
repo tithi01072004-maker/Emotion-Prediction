@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moodscope · Emotion Detection</title>
+  <meta name="description" content="Detect emotion in text with a BiGRU deep learning model." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body data-emotion="neutral">
+  <canvas id="bg"></canvas>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+
+  <main class="shell">
+    <header class="top">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-name">Moodscope</span>
+      </div>
+      <div class="status" id="status" title="Server status">
+        <span class="dot"></span><span id="status-text">Connecting…</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>What's the <span class="grad" id="hero-word">feeling</span> behind the words?</h1>
+      <p>A BiGRU neural network reads your sentence and scores six emotions in real time.</p>
+    </section>
+
+    <section class="panel" id="panel">
+      <div class="input-wrap">
+        <textarea id="text" maxlength="2000" rows="4" placeholder="Type or paste a sentence…  (Ctrl + Enter to analyze)" spellcheck="false"></textarea>
+        <div class="input-foot">
+          <div class="chips" id="chips"></div>
+          <span class="count"><span id="count">0</span>/2000</span>
+        </div>
+      </div>
+
+      <button class="analyze" id="analyze" disabled>
+        <span class="btn-label">Analyze emotion</span>
+        <span class="btn-spin"></span>
+      </button>
+
+      <div class="error" id="error" role="alert"></div>
+
+      <div class="result" id="result" aria-live="polite">
+        <div class="verdict">
+          <div class="emoji-wrap">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 120 120" class="ring">
+                <circle class="ring-bg" cx="60" cy="60" r="52" />
+                <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52" />
+              </svg>
+              <div class="emoji" id="emoji">🙂</div>
+            </div>
+          </div>
+          <div class="verdict-text">
+            <span class="eyebrow">Detected emotion</span>
+            <h2 id="label">—</h2>
+            <p><span id="conf">0</span>% confidence</p>
+          </div>
+        </div>
+
+        <div class="bars" id="bars"></div>
+      </div>
+    </section>
+
+    <section class="history" id="history-sec" hidden>
+      <div class="history-head">
+        <h3>Recent</h3>
+        <button id="clear" class="ghost">Clear</button>
+      </div>
+      <ul id="history"></ul>
+    </section>
+
+    <footer>Built with FastAPI &amp; TensorFlow · BiGRU model</footer>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
